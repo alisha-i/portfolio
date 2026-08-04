@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alisha Iqbal - Resume</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --text-main: #2D3748;
+            --text-dark: #1A202C;
+            --text-light: #4A5568;
+            --accent: #4338ca; /* Indigo/Purple professional accent */
+            --border: #E2E8F0;
+            --bg-page: #F7FAFC;
+            --bg-cv: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            line-height: 1.5;
+            display: flex;
+            justify-content: center;
+            padding: 2rem;
+            min-height: 100vh;
+        }
+
+        .cv-container {
+            width: 100%;
+            max-width: 210mm; /* A4 width */
+            background-color: var(--bg-cv);
+            padding: 40px 50px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05), 0 10px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 20px;
+            margin-bottom: 25px;
+        }
+
+        .header-left-group {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .profile-pic {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2px solid var(--accent);
+            flex-shrink: 0;
+        }
+
+        .profile-pic img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .header-info h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 2px;
+            line-height: 1.1;
+        }
+
+        .header-info h2 {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .header-right {
+            text-align: right;
+            font-size: 0.85rem;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        .header-right i {
+            color: var(--accent);
+            width: 16px;
+            text-align: center;
+            margin-right: 4px;
+        }
+        
+        .header-right a {
+            color: var(--text-light);
+            text-decoration: none;
+        }
+
+        /* Sections */
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+            padding-bottom: 4px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+        }
+
+        .section-title i {
+            color: var(--accent);
+            margin-right: 8px;
+            font-size: 1rem;
+        }
+
+        section {
+            margin-bottom: 20px;
+        }
+
+        .summary {
+            font-size: 0.95rem;
+            color: var(--text-main);
+            text-align: justify;
+        }
+
+        /* Layout */
+        .row {
+            display: flex;
+            gap: 30px;
+        }
+
+        .col-main {
+            flex: 2;
+        }
+
+        .col-sidebar {
+            flex: 1;
+        }
+
+        /* Items */
+        .item {
+            margin-bottom: 16px;
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 4px;
+        }
+
+        .item h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .item .meta-tech {
+            font-size: 0.85rem;
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .item p {
+            font-size: 0.9rem;
+            color: var(--text-main);
+        }
+
+        /* Skills */
+        .skill-group {
+            margin-bottom: 12px;
+        }
+
+        .skill-group h5 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 2px;
+        }
+
+        .skill-group p {
+            font-size: 0.9rem;
+            color: var(--text-main);
+            line-height: 1.4;
+        }
+
+        /* Non-Print UI */
+        .actions {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            padding: 10px 25px;
+            background-color: var(--accent);
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            box-shadow: 0 2px 4px rgba(67, 56, 202, 0.2);
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #312e81;
+        }
+
+        @media print {
+            body {
+                background-color: var(--bg-cv);
+                padding: 0;
+            }
+            .cv-container {
+                box-shadow: none;
+                width: 210mm;
+                /* Optional: height: 297mm; can cause issues if content is slightly longer, better to let it flow naturally */
+                padding: 15mm;
+            }
+            .actions {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div>
+        <div class="actions">
+            <button class="btn" onclick="window.print()">
+                <i class="fa-solid fa-download"></i> Print / Save as PDF
+            </button>
+        </div>
+
+        <div class="cv-container">
+            <header>
+                <div class="header-left-group">
+                    <div class="profile-pic">
+                        <img src="assets/images/profile.png" alt="Alisha Iqbal">
+                    </div>
+                    <div class="header-info">
+                        <h1>Alisha Iqbal</h1>
+                        <h2>Full Stack Developer | Software Engineer</h2>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <div><i class="fa-solid fa-location-dot"></i> Islamabad, Pakistan</div>
+                    <div><i class="fa-solid fa-envelope"></i> <a href="mailto:efi.alisha@gmail.com">efi.alisha@gmail.com</a></div>
+                    <div><i class="fa-brands fa-linkedin"></i> <a href="https://www.linkedin.com/in/alisha-iqbal-" target="_blank">linkedin.com/in/alisha-iqbal-</a></div>
+                    <div><i class="fa-brands fa-github"></i> <a href="https://github.com/alisha-i" target="_blank">github.com/alisha-i</a></div>
+                </div>
+            </header>
+
+            <section>
+                <h3 class="section-title"><i class="fa-solid fa-user"></i> Professional Summary</h3>
+                <p class="summary">
+                    I am a BS Software Engineering student with a strong focus on full stack development. I have a deep passion for solving real-world problems through clean, efficient code and innovative design. With a continuous learner mindset, I am always exploring modern tools, frameworks, and best practices. My goal is to bridge the gap between complex technical requirements and intuitive user experiences.
+                </p>
+            </section>
+
+            <div class="row">
+                <div class="col-main">
+                    <section>
+                        <h3 class="section-title"><i class="fa-solid fa-briefcase"></i> Featured Projects</h3>
+                        
+                        <div class="item">
+                            <div class="item-header">
+                                <h4>TradeVision Pro</h4>
+                                <span class="meta-tech">React.js, Node.js</span>
+                            </div>
+                            <p>Full-stack trading dashboard with market analytics and data visualization.</p>
+                        </div>
+                        
+                        <div class="item">
+                            <div class="item-header">
+                                <h4>Home Decor E-Commerce</h4>
+                                <span class="meta-tech">Node.js, MongoDB</span>
+                            </div>
+                            <p>Full-stack e-commerce platform with a modern shopping experience.</p>
+                        </div>
+
+                        <div class="item">
+                            <div class="item-header">
+                                <h4>NOVA Social</h4>
+                                <span class="meta-tech">Full Stack JS</span>
+                            </div>
+                            <p>Mini social media platform built with full-stack concepts.</p>
+                        </div>
+
+                        <div class="item">
+                            <div class="item-header">
+                                <h4>Smart Skin Health Analysis</h4>
+                                <span class="meta-tech">Architecture, UML</span>
+                            </div>
+                            <p>Software design & architecture project for personalized skincare recommendations.</p>
+                        </div>
+
+                        <div class="item">
+                            <div class="item-header">
+                                <h4>Social Networking System</h4>
+                                <span class="meta-tech">C++, DSA</span>
+                            </div>
+                            <p>DSA project implementing social media concepts and core data structures.</p>
+                        </div>
+                    </section>
+
+                    <section>
+                        <h3 class="section-title"><i class="fa-solid fa-graduation-cap"></i> Education</h3>
+                        <div class="item">
+                            <div class="item-header">
+                                <h4>BS Software Engineering</h4>
+                                <span class="meta-tech">Current</span>
+                            </div>
+                            <p>Focus areas: Software Development, Data Structures & Algorithms, Full Stack Development, Software Architecture, Requirements Engineering.</p>
+                        </div>
+                        <div class="item">
+                            <div class="item-header">
+                                <h4>FSc Pre engineering</h4>
+                                <span class="meta-tech">Completed</span>
+                            </div>
+                            <p>Punjab Group of Colleges</p>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="col-sidebar">
+                    <section>
+                        <h3 class="section-title"><i class="fa-solid fa-code"></i> Technical Skills</h3>
+                        
+                        <div class="skill-group">
+                            <h5>Languages</h5>
+                            <p>C/C++, JavaScript, HTML, CSS, SQL, MASM 8086</p>
+                        </div>
+
+                        <div class="skill-group">
+                            <h5>Frontend</h5>
+                            <p>HTML5, CSS3, Bootstrap 5, JavaScript (ES6+), React.js</p>
+                        </div>
+
+                        <div class="skill-group">
+                            <h5>Backend</h5>
+                            <p>Node.js, Express.js, PHP, .NET</p>
+                        </div>
+
+                        <div class="skill-group">
+                            <h5>Databases</h5>
+                            <p>MongoDB, MySQL</p>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auto trigger print dialog slightly after load -->
+    <script>
+        window.onload = function() {
+            setTimeout(function() {
+                window.print();
+            }, 800);
+        };
+    </script>
+</body>
+</html>
