@@ -33,6 +33,11 @@ My interests include:
 
 ## 🛠️ Technologies Used
 
+### This website
+- HTML5, CSS3 and vanilla JavaScript (no frameworks)
+- Custom canvas glitter engine, sliding-wall transitions and 3D flip cards
+- Self-hosted fonts (Fraunces, Manrope, JetBrains Mono) and Devicon logos
+
 ### Frontend
 - HTML5
 - CSS3
@@ -59,35 +64,21 @@ My interests include:
 
 ## 📂 Featured Projects
 
-### 📈 TradeVision Pro
-Full-stack trading dashboard with market analytics and data visualization.
+- 🧭 **RAHBAR** — RAG assistant for university rules, running on Kubernetes
+- 🏛️ **CivicPulse** — AI-powered smart-city complaint triage
+- 🧰 **BorrowBox** — community tool lending platform *(in development)*
+- 📋 **ProjectVibe** — collaborative project management tool
+- 🚗 **Zyro Motors** — car showroom management platform
+- 🛋️ **DECORÉ** — home décor e-commerce store
+- 🌸 **Bloom & Bliss** — luxury floral boutique website
+- 🌐 **NOVA Social** — mini social media app
+- 🔐 **Securely** — animated authentication UI
+- ✨ **Smart Skin Health System** — JavaFX skincare application
+- 👥 **Social Networking System** — graph-based social network in C++
+- 🕹️ **Xonix** — C++ / SFML arcade game
+- 🎮 **Brick Breaker** — arcade game in MASM 8086 Assembly
 
-### 🛍️ Home Decor E-Commerce
-Full-stack e-commerce platform with a modern shopping experience.
-
-### 🌐 NOVA Social
-Mini social media platform built using full-stack development concepts.
-
-### ✨ Smart Skin Health Analysis & Routine Generator System
-Software Design & Architecture project focused on personalized skincare recommendations.
-
-### 👥 Social Networking System
-DSA project developed in C++ implementing social media concepts and core data structures.
-
-### 🎮 Brick Breaker Game
-Classic arcade game developed in MASM 8086 Assembly Language.
-
-### 🕹️ Xonix Game
-Game developed in C++ using OOP and game development concepts.
-
-### 🃏 UNO Game
-C++ implementation of the popular UNO card game.
-
-### 🧠 Mental Health Support System
-Information Systems Engineering project focused on mental health support and awareness.
-
-### 🔐 Authentication UI
-Modern animated Login and Signup interface built with HTML, CSS, Bootstrap, and JavaScript.
+Projects are listed in `js/data.js` — edit that file to add or update a project.
 
 ---
 

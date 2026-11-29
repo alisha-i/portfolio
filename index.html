@@ -1,517 +1,438 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Alisha Iqbal - Full Stack Developer & Software Engineer Portfolio">
-    <title>Alisha Iqbal | Software Engineer</title>
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Poppins:wght@600;700;800&family=Sora:wght@600;700&display=swap" rel="stylesheet">
-    
-    <!-- Bootstrap 5 CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-    
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="css/styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alisha Iqbal | Software Engineer</title>
+  <meta name="description" content="Alisha Iqbal — Software Engineer and Full Stack Developer building AI-powered, tested and deployed software. Based in Islamabad, Pakistan.">
+  <meta name="theme-color" content="#07100e">
+  <meta property="og:title" content="Alisha Iqbal | Software Engineer">
+  <meta property="og:description" content="Full stack, AI-powered and cloud-deployed software — designed, built and shipped.">
+  <meta property="og:image" content="assets/images/Profile.png">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' x2='1' y1='0' y2='1'><stop offset='0' stop-color='%23ff8fc7'/><stop offset='1' stop-color='%235ef2b8'/></linearGradient></defs><rect width='64' height='64' rx='18' fill='%2307100e'/><text x='50%25' y='58%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-style='italic' font-size='34' fill='url(%23g)'>ai</text></svg>">
+  <link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
 </head>
-<body>
+<body class="is-loading">
 
-    <!-- Particle Background Container -->
-    <div id="tsparticles"></div>
+  <!-- ================= SVG ICON SPRITE ================= -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .5Z"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3 6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5v-11Zm0 .5 9 6.5L21 7"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21Zm0-9a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M14 4h6v6m0-6L10 14M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M9 9h10v11H9zM5 15V4h10"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Zm0 0v5h5M9 13h6M9 17h6"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0c.6 6.6 5.4 11.4 12 12-6.6.6-11.4 5.4-12 12-.6-6.6-5.4-11.4-12-12C6.6 11.4 11.4 6.6 12 0Z"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 19V5m-6 6 6-6 6 6"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M2 9.5 12 5l10 4.5-10 4.5L2 9.5Zm4 2v4.5c1.7 1.6 3.7 2.5 6 2.5s4.3-.9 6-2.5v-4.5M22 9.5V15"/></symbol>
+    <symbol id="i-brief" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M3 8h18v11H3zM8 8V5h8v3M3 13h18"/></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12Zm-3.5-1L7 21l5-2.5 5 2.5-1.5-7"/></symbol>
+  </svg>
 
-    <!-- Navigation Bar -->
-    <nav id="mainNav" class="navbar navbar-expand-lg fixed-top custom-navbar">
-        <div class="container">
-            <a class="navbar-brand aesthetic-logo" href="#hero">
-                <span class="logo-text">AI</span>
-            </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="fa-solid fa-bars text-white"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarContent">
-                <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
-                    <li class="nav-item"><a class="nav-link" href="#hero">Home</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
-                </ul>
-                <a href="cv.html" target="_blank" class="btn btn-gradient nav-cta">Download CV</a>
-            </div>
-        </div>
+  <!-- ================= INTRO CURTAIN (sliding walls) ================= -->
+  <div class="curtain" id="curtain" aria-hidden="true">
+    <div class="curtain__wall curtain__wall--left"></div>
+    <div class="curtain__wall curtain__wall--right"></div>
+    <div class="curtain__center">
+      <span class="curtain__mono">ai</span>
+      <span class="curtain__name">Alisha Iqbal</span>
+      <span class="curtain__bar"><i></i></span>
+    </div>
+  </div>
+
+  <!-- Section-change wipe (slats) -->
+  <div class="wipe" id="wipe" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <!-- Global effects -->
+  <canvas id="glitter" aria-hidden="true"></canvas>
+  <div class="aurora" aria-hidden="true"><i class="aurora__a"></i><i class="aurora__b"></i><i class="aurora__c"></i></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"></span></div>
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+  <!-- ================= NAVIGATION ================= -->
+  <header class="nav" id="nav">
+    <a href="#hero" class="nav__logo" data-wipe aria-label="Alisha Iqbal — home">
+      <span class="nav__mono">ai</span>
+      <span class="nav__brand">Alisha Iqbal</span>
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+      <span class="nav__pill" id="navPill" aria-hidden="true"></span>
+      <a href="#about" data-wipe>About</a>
+      <a href="#skills" data-wipe>Skills</a>
+      <a href="#projects" data-wipe>Projects</a>
+      <a href="#journey" data-wipe>Journey</a>
+      <a href="#contact" data-wipe>Contact</a>
     </nav>
+    <a href="cv.html" target="_blank" rel="noopener" class="btn btn--small btn--ghost nav__cv">
+      <svg class="ico"><use href="#i-file"/></svg> CV
+    </a>
+    <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+      <span></span><span></span>
+    </button>
+  </header>
 
-    <!-- Hero Section -->
-    <section id="hero" class="hero-section d-flex align-items-center min-vh-100 position-relative">
-        <div class="container">
-            <div class="row align-items-center">
-                <div class="col-lg-7 hero-content order-2 order-lg-1 z-1">
-                    <p class="eyebrow-text mb-2">Hi, I'm</p>
-                    <h1 class="display-3 fw-bold mb-3 name-reveal">Alisha Iqbal</h1>
-                    <h2 class="h3 mb-4 name-reveal">Full Stack Developer <span class="mx-2">|</span> Software Engineer</h2>
-                    <p class="lead mb-5 hero-intro">
-                        Turning complex problems into elegant software solutions through engineering, creativity, and dedication.
-                    </p>
-                    <div class="hero-ctas mb-4">
-                        <a href="#projects" class="btn btn-gradient btn-lg me-3 mb-2">View My Projects</a>
-                        <a href="#contact" class="btn btn-glass btn-lg mb-2">Contact Me</a>
-                    </div>
-                    <div class="social-icons">
-                        <a href="https://github.com/alisha-i" target="_blank" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-                        <a href="https://www.linkedin.com/in/alisha-iqbal-" target="_blank" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
-                        <a href="mailto:efi.alisha@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
-                    </div>
-                </div>
-                <div class="col-lg-5 order-1 order-lg-2 text-center mb-5 mb-lg-0 z-1">
-                    <div class="avatar-container">
-                        <div class="rotating-ring"></div>
-                        <div class="avatar-mask">
-                            <img src="assets/images/Profile.png" alt="Alisha Iqbal" class="avatar-img img-fluid">
-                        </div>
-                    </div>
-                </div>
-            </div>
+  <!-- Mobile menu: two sliding walls -->
+  <div class="menu" id="menu" aria-hidden="true">
+    <div class="menu__wall menu__wall--a"></div>
+    <div class="menu__wall menu__wall--b"></div>
+    <nav class="menu__links" aria-label="Mobile">
+      <a href="#hero" data-wipe><small>00</small>Home</a>
+      <a href="#about" data-wipe><small>01</small>About</a>
+      <a href="#skills" data-wipe><small>02</small>Skills</a>
+      <a href="#projects" data-wipe><small>03</small>Projects</a>
+      <a href="#journey" data-wipe><small>04</small>Journey</a>
+      <a href="#contact" data-wipe><small>05</small>Contact</a>
+      <a href="cv.html" target="_blank" rel="noopener" class="menu__cv">View CV ↗</a>
+    </nav>
+  </div>
+
+  <!-- Side section dots -->
+  <nav class="dots" aria-label="Section navigation">
+    <a href="#hero" data-wipe data-label="Home"></a>
+    <a href="#about" data-wipe data-label="About"></a>
+    <a href="#skills" data-wipe data-label="Skills"></a>
+    <a href="#projects" data-wipe data-label="Projects"></a>
+    <a href="#journey" data-wipe data-label="Journey"></a>
+    <a href="#contact" data-wipe data-label="Contact"></a>
+  </nav>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="hero">
+      <div class="hero__grid-lines" aria-hidden="true"></div>
+      <div class="container hero__inner">
+        <div class="hero__text">
+          <p class="hero__status reveal" data-delay="0">
+            <span class="pulse"></span> Open to software engineering roles
+          </p>
+          <p class="hero__hello reveal" data-delay="1">Hi, I’m</p>
+          <h1 class="hero__name" aria-label="Alisha Iqbal">
+            <span class="split" data-split>Alisha</span>
+            <span class="split split--italic" data-split>Iqbal</span>
+          </h1>
+          <p class="hero__role reveal" data-delay="3">
+            Software Engineer <i>&amp;</i> Full Stack Developer who builds software that is
+            <span class="rotator" id="rotator" aria-live="polite">
+              <span>thoughtful.</span><span>tested.</span><span>deployed.</span><span>beautiful.</span>
+            </span>
+          </p>
+          <p class="hero__intro reveal" data-delay="4">
+            Turning complex problems into elegant software solutions through engineering, creativity, and dedication —
+            from pixel-perfect interfaces to AI services running on Kubernetes.
+          </p>
+          <div class="hero__ctas reveal" data-delay="5">
+            <a href="#projects" class="btn btn--primary magnetic" data-wipe>
+              <span>View my projects</span><svg class="ico"><use href="#i-arrow"/></svg>
+            </a>
+            <a href="#contact" class="btn btn--ghost magnetic" data-wipe><span>Contact me</span></a>
+          </div>
+          <div class="hero__socials reveal" data-delay="6">
+            <a href="https://github.com/alisha-i" target="_blank" rel="noopener" aria-label="GitHub"><svg><use href="#i-github"/></svg></a>
+            <a href="https://www.linkedin.com/in/alisha-iqbal-" target="_blank" rel="noopener" aria-label="LinkedIn"><svg><use href="#i-linkedin"/></svg></a>
+            <a href="mailto:efi.alisha@gmail.com" aria-label="Email"><svg><use href="#i-mail"/></svg></a>
+            <span class="hero__loc"><svg><use href="#i-pin"/></svg> Islamabad, Pakistan</span>
+          </div>
         </div>
-        <a href="#about" class="scroll-down-indicator">
-            <i class="fa-solid fa-chevron-down"></i>
-        </a>
+
+        <div class="hero__visual reveal" data-delay="2">
+          <div class="orbit orbit--1" aria-hidden="true"><i></i></div>
+          <div class="orbit orbit--2" aria-hidden="true"><i></i></div>
+          <div class="arch">
+            <div class="arch__glow" aria-hidden="true"></div>
+            <img src="assets/images/profile.webp" alt="Illustrated portrait of Alisha Iqbal" class="arch__img" width="379" height="336">
+            <span class="arch__shine" aria-hidden="true"></span>
+          </div>
+          <div class="chip chip--a float" style="--d:0s"><img src="assets/tech/react.svg" alt="">React</div>
+          <div class="chip chip--b float" style="--d:-2s"><img src="assets/tech/kubernetes.svg" alt="">Kubernetes</div>
+          <div class="chip chip--c float" style="--d:-4s"><img src="assets/tech/python.svg" alt="">Python</div>
+          <div class="chip chip--d float" style="--d:-1s"><img src="assets/tech/java.svg" alt="">Java</div>
+          <div class="hero__badge float" style="--d:-3s">
+            <svg class="ico"><use href="#i-spark"/></svg>
+            <span><b>Full stack · AI · Cloud</b><small>design → build → test → ship</small></span>
+          </div>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-cue" data-wipe aria-label="Scroll to About">
+        <span>Scroll</span><i></i>
+      </a>
     </section>
 
-    <!-- About Section -->
-    <section id="about" class="py-5 position-relative z-1">
-        <div class="container py-5">
-            <h2 class="section-title text-center mb-5">About Me</h2>
-            <div class="row g-5 align-items-center">
-                <div class="col-lg-6">
-                    <div class="glass-card p-4 p-md-5">
-                        <p class="mb-4">I am a BS Software Engineering student with a strong focus on full stack development. I have a deep passion for solving real-world problems through clean, efficient code and innovative design.</p>
-                        <p class="mb-4">With a continuous learner mindset, I am always exploring modern tools, frameworks, and best practices. My goal is to bridge the gap between complex technical requirements and intuitive user experiences.</p>
-                        <p class="mb-0">I have a track record of building functional, real-world software solutions, ranging from scalable web platforms to robust backend architectures.</p>
-                    </div>
-                </div>
-                <div class="col-lg-6">
-                    <div class="row g-4">
-                        <div class="col-sm-6">
-                            <div class="stat-card glass-card text-center p-4">
-                                <h3 class="display-5 fw-bold text-gradient stat-counter" data-target="10">0</h3>
-                                <p class="mb-0">Academic Projects</p>
-                            </div>
-                        </div>
-                        <div class="col-sm-6">
-                            <div class="stat-card glass-card text-center p-4">
-                                <h3 class="display-5 fw-bold text-gradient stat-counter" data-target="5">0</h3>
-                                <p class="mb-0">Dev Projects</p>
-                            </div>
-                        </div>
-                        <div class="col-sm-6">
-                            <div class="stat-card glass-card text-center p-4">
-                                <h3 class="display-5 fw-bold text-gradient stat-counter" data-target="20">0</h3>
-                                <p class="mb-0 text-muted">Tech Learned</p>
-                            </div>
-                        </div>
-                        <div class="col-sm-6">
-                            <div class="stat-card glass-card text-center p-4">
-                                <h3 class="display-5 fw-bold text-gradient stat-counter" data-target="2">0</h3>
-                                <p class="mb-0">Certifications</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+    <!-- Crossing ribbons -->
+    <div class="ribbons" aria-hidden="true">
+      <div class="ribbon ribbon--rose"><div class="ribbon__track" data-ribbon>
+        <span>Software Engineer</span><b>✦</b><span>Full Stack Developer</span><b>✦</b><span>AI-Powered Apps</span><b>✦</b><span>Clean Code</span><b>✦</b><span>Kubernetes</span><b>✦</b><span>Tested &amp; Deployed</span><b>✦</b>
+      </div></div>
+      <div class="ribbon ribbon--mint"><div class="ribbon__track ribbon__track--rev" data-ribbon>
+        <span>React</span><b>✧</b><span>FastAPI</span><b>✧</b><span>Java</span><b>✧</b><span>C++</span><b>✧</b><span>Docker</span><b>✧</b><span>PostgreSQL</span><b>✧</b><span>MongoDB</span><b>✧</b>
+      </div></div>
+    </div>
+
+    <!-- ================= ABOUT ================= -->
+    <section class="section about" id="about">
+      <div class="container">
+        <header class="section__head">
+          <p class="eyebrow reveal"><span>01</span> About me</p>
+          <h2 class="section__title reveal-mask"><span>Engineer by training,</span> <em>creator by heart.</em></h2>
+        </header>
+
+        <div class="bento">
+          <article class="bento__card bento__intro glass spot tilt reveal">
+            <p class="lead">
+              I’m <strong>Alisha Iqbal</strong>, a BS Software Engineering student with a strong focus on full stack development
+              and a deep passion for solving real-world problems through clean, efficient code and innovative design.
+            </p>
+            <p>
+              With a continuous-learner mindset, I keep exploring modern tools, frameworks and best practices. My goal is to bridge the
+              gap between complex technical requirements and intuitive user experiences.
+            </p>
+            <p>
+              I build functional, real-world software — from scalable web platforms and desktop applications to AI services with
+              evaluation, guardrails and CI/CD, deployed on Docker and Kubernetes.
+            </p>
+          </article>
+
+          <article class="bento__card bento__quote glass spot reveal" data-delay="1">
+            <svg class="ico bento__spark"><use href="#i-spark"/></svg>
+            <blockquote>“The best version of me is still under development.”</blockquote>
+            <span class="bento__sig">— Alisha</span>
+          </article>
+
+          <article class="bento__card bento__stat glass spot reveal" data-delay="1">
+            <b class="counter" data-target="10">0</b><span>Academic projects</span>
+          </article>
+          <article class="bento__card bento__stat glass spot reveal" data-delay="2">
+            <b class="counter" data-target="5">0</b><span>Dev projects</span>
+          </article>
+          <article class="bento__card bento__stat glass spot reveal" data-delay="3">
+            <b class="counter" data-target="20">0</b><span>Technologies learned</span>
+          </article>
+          <article class="bento__card bento__stat glass spot reveal" data-delay="4">
+            <b class="counter" data-target="2">0</b><span>Certifications</span>
+          </article>
+
+          <article class="bento__card bento__focus glass spot reveal" data-delay="2">
+            <p class="bento__label">What I love working on</p>
+            <ul class="tags">
+              <li>Full Stack Development</li><li>AI-Powered Apps</li><li>Software Architecture</li>
+              <li>Cloud &amp; DevOps</li><li>Software Quality</li><li>UI/UX Development</li>
+            </ul>
+          </article>
+
+          <article class="bento__card bento__now glass spot reveal" data-delay="3">
+            <p class="bento__label"><span class="pulse"></span> Currently building</p>
+            <h3>BorrowBox</h3>
+            <p>A community tool-lending platform with React, Express and PostgreSQL.</p>
+            <a href="#projects" class="link" data-wipe data-open="borrowbox">See project <svg class="ico"><use href="#i-arrow"/></svg></a>
+          </article>
         </div>
+      </div>
     </section>
 
-    <!-- Skills Section -->
-    <section id="skills" class="py-5 position-relative z-1">
-        <div class="container py-5">
-            <h2 class="section-title text-center mb-5">Technical Skills</h2>
-            <div class="row g-4">
-                <!-- Languages -->
-                <div class="col-md-6 col-lg-4">
-                    <div class="glass-card p-4 h-100 skill-category">
-                        <h4 class="mb-4"><i class="fa-solid fa-code me-2 text-gradient"></i> Languages</h4>
-                        <div class="d-flex flex-wrap gap-2">
-                            <span class="skill-badge">C++</span>
-                            <span class="skill-badge">JavaScript</span>
-                            <span class="skill-badge">HTML</span>
-                            <span class="skill-badge">CSS</span>
-                            <span class="skill-badge">SQL</span>
-                            <span class="skill-badge">Assembly (MASM 8086)</span>
-                        </div>
-                    </div>
-                </div>
-                <!-- Frontend -->
-                <div class="col-md-6 col-lg-4">
-                    <div class="glass-card p-4 h-100 skill-category">
-                        <h4 class="mb-4"><i class="fa-solid fa-desktop me-2 text-gradient"></i> Frontend</h4>
-                        <div class="d-flex flex-wrap gap-2">
-                            <span class="skill-badge">HTML5</span>
-                            <span class="skill-badge">CSS3</span>
-                            <span class="skill-badge">Bootstrap 5</span>
-                            <span class="skill-badge">JavaScript (ES6+)</span>
-                        </div>
-                    </div>
-                </div>
-                <!-- Backend -->
-                <div class="col-md-6 col-lg-4">
-                    <div class="glass-card p-4 h-100 skill-category">
-                        <h4 class="mb-4"><i class="fa-solid fa-server me-2 text-gradient"></i> Backend</h4>
-                        <div class="d-flex flex-wrap gap-2">
-                            <span class="skill-badge">Node.js</span>
-                            <span class="skill-badge">Express.js</span>
-                            <span class="skill-badge">PHP</span>
-                            <span class="skill-badge">.NET</span>
-                            <span class="skill-badge">React.js</span>
-                        </div>
-                    </div>
-                </div>
-                <!-- Databases -->
-                <div class="col-md-6 col-lg-4">
-                    <div class="glass-card p-4 h-100 skill-category">
-                        <h4 class="mb-4"><i class="fa-solid fa-database me-2 text-gradient"></i> Databases</h4>
-                        <div class="d-flex flex-wrap gap-2">
-                            <span class="skill-badge">MongoDB</span>
-                            <span class="skill-badge">MySQL</span>
-                        </div>
-                    </div>
-                </div>
-                <!-- Tools -->
-                <div class="col-md-6 col-lg-4">
-                    <div class="glass-card p-4 h-100 skill-category">
-                        <h4 class="mb-4"><i class="fa-solid fa-wrench me-2 text-gradient"></i> Tools</h4>
-                        <div class="d-flex flex-wrap gap-2">
-                            <span class="skill-badge">Git</span>
-                            <span class="skill-badge">GitHub</span>
-                            <span class="skill-badge">VS Code</span>
-                            <span class="skill-badge">Figma</span>
-                            <span class="skill-badge">Postman</span>
-                        </div>
-                    </div>
-                </div>
-                <!-- Concepts -->
-                <div class="col-md-6 col-lg-4">
-                    <div class="glass-card p-4 h-100 skill-category">
-                        <h4 class="mb-4"><i class="fa-solid fa-lightbulb me-2 text-gradient"></i> Concepts</h4>
-                        <div class="d-flex flex-wrap gap-2">
-                            <span class="skill-badge">OOP</span>
-                            <span class="skill-badge">DSA</span>
-                            <span class="skill-badge">Software Eng</span>
-                            <span class="skill-badge">Requirements Eng</span>
-                            <span class="skill-badge">Problem Solving</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
+    <!-- ================= SKILLS ================= -->
+    <section class="section skills" id="skills">
+      <div class="container">
+        <header class="section__head section__head--center">
+          <p class="eyebrow reveal"><span>02</span> Skills</p>
+          <h2 class="section__title reveal-mask"><span>A toolkit for</span> <em>every layer.</em></h2>
+          <p class="section__sub reveal">Hover or tap a card to flip it open.</p>
+        </header>
+
+        <div class="skills__grid" id="skillsGrid"><!-- rendered from js/data.js --></div>
+
+        <div class="concepts reveal">
+          <p class="bento__label">Engineering foundations</p>
+          <ul class="tags tags--center" id="conceptList"></ul>
         </div>
+      </div>
+
+      <div class="logo-marquee" aria-hidden="true">
+        <div class="logo-marquee__track" id="logoTrack"></div>
+      </div>
     </section>
 
-    <!-- Projects Section -->
-    <section id="projects" class="py-5 position-relative z-1">
-        <div class="container py-5">
-            <h2 class="section-title text-center mb-5">Featured Projects</h2>
-            
-            <!-- Filter buttons -->
-            <div class="text-center mb-5 project-filters">
-                <button class="filter-btn active" data-filter="all">All</button>
-                <button class="filter-btn" data-filter="fullstack">Full Stack</button>
-                <button class="filter-btn" data-filter="cpp">C++</button>
-                <button class="filter-btn" data-filter="assembly">Assembly</button>
-                <button class="filter-btn" data-filter="design">Design / SE</button>
-            </div>
+    <!-- ================= PROJECTS ================= -->
+    <section class="section projects" id="projects">
+      <div class="container">
+        <header class="section__head section__head--split">
+          <div>
+            <p class="eyebrow reveal"><span>03</span> Featured projects</p>
+            <h2 class="section__title reveal-mask"><span>Things I’ve</span> <em>designed &amp; built.</em></h2>
+          </div>
+          <p class="section__sub reveal">Real projects from my GitHub — click any card to open the full story, tech and links.</p>
+        </header>
 
-            <div class="row g-4" id="projects-grid">
-                <!-- Project 1 -->
-                <div class="col-md-6 col-xl-4 project-item fullstack">
-                    <div class="project-card glass-card h-100 d-flex flex-column" data-tilt data-tilt-max="5" data-tilt-speed="400" data-tilt-glare="true" data-tilt-max-glare="0.2">
-                        <div class="project-img-wrapper">
-                            <img src="assets/images/img1.png" alt="TradeVision Pro" class="img-fluid project-img">
-                        </div>
-                        <div class="p-4 flex-grow-1 d-flex flex-column">
-                            <h4 class="mb-2">TradeVision Pro</h4>
-                            <p class="text-muted small mb-3">Full-stack trading dashboard with market analytics and data visualization.</p>
-                            <div class="tech-tags mb-4">
-                                <span>React/JS</span><span>Chart.js</span><span>Node.js</span>
-                            </div>
-                            <div class="mt-auto d-flex gap-2">
-                                <a href="#" class="btn btn-sm btn-gradient w-50">View Details</a>
-                                <a href="https://github.com/alisha-i/TradeVision-Pro" target="_blank" class="btn btn-sm btn-glass w-50"><i class="fa-brands fa-github me-1"></i> GitHub</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Project 2 -->
-                <div class="col-md-6 col-xl-4 project-item fullstack">
-                    <div class="project-card glass-card h-100 d-flex flex-column" data-tilt data-tilt-max="5" data-tilt-speed="400">
-                        <div class="project-img-wrapper">
-                            <img src="assets/images/img2.png" alt="E-Commerce" class="img-fluid project-img">
-                        </div>
-                        <div class="p-4 flex-grow-1 d-flex flex-column">
-                            <h4 class="mb-2">Home Decor E-Commerce</h4>
-                            <p class="text-muted small mb-3">Full-stack e-commerce platform with a modern shopping experience.</p>
-                            <div class="tech-tags mb-4">
-                                <span>HTML/CSS</span><span>JS</span><span>Node.js</span><span>MongoDB</span>
-                            </div>
-                            <div class="mt-auto d-flex gap-2">
-                                <a href="#" class="btn btn-sm btn-gradient w-50">View Details</a>
-                                <a href="https://github.com/alisha-i/codealpha_task1" target="_blank" class="btn btn-sm btn-glass w-50"><i class="fa-brands fa-github me-1"></i> GitHub</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project 3 -->
-                <div class="col-md-6 col-xl-4 project-item fullstack">
-                    <div class="project-card glass-card h-100 d-flex flex-column" data-tilt data-tilt-max="5" data-tilt-speed="400">
-                        <div class="project-img-wrapper">
-                            <img src="assets/images/img3.png" alt="NOVA" class="img-fluid project-img">
-                        </div>
-                        <div class="p-4 flex-grow-1 d-flex flex-column">
-                            <h4 class="mb-2">NOVA Social</h4>
-                            <p class="text-muted small mb-3">Mini social media platform built with full-stack concepts.</p>
-                            <div class="tech-tags mb-4">
-                                <span>HTML/CSS</span><span>JS</span><span>Backend</span><span>DB</span>
-                            </div>
-                            <div class="mt-auto d-flex gap-2">
-                                <a href="#" class="btn btn-sm btn-gradient w-50">View Details</a>
-                                <a href="https://github.com/alisha-i/codealpha_task2" target="_blank" class="btn btn-sm btn-glass w-50"><i class="fa-brands fa-github me-1"></i> GitHub</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project 4 -->
-                <div class="col-md-6 col-xl-4 project-item design">
-                    <div class="project-card glass-card h-100 d-flex flex-column" data-tilt data-tilt-max="5" data-tilt-speed="400">
-                        <div class="project-img-wrapper">
-                            <img src="assets/images/img4.png" alt="Smart Skin" class="img-fluid project-img">
-                        </div>
-                        <div class="p-4 flex-grow-1 d-flex flex-column">
-                            <h4 class="mb-2">Smart Skin Health Analysis</h4>
-                            <p class="text-muted small mb-3">Software design & architecture project for personalized skincare recommendations.</p>
-                            <div class="tech-tags mb-4">
-                                <span>Software Architecture</span><span>UML</span>
-                            </div>
-                            <div class="mt-auto d-flex gap-2">
-                                <a href="#" class="btn btn-sm btn-gradient w-50">View Details</a>
-                                <a href="https://github.com/alisha-i/Smart-Skin-Health-Analysis-Routine-Generator-System" target="_blank" class="btn btn-sm btn-glass w-50"><i class="fa-brands fa-github me-1"></i> GitHub</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Project 5 -->
-                <div class="col-md-6 col-xl-4 project-item cpp">
-                    <div class="project-card glass-card h-100 d-flex flex-column" data-tilt data-tilt-max="5" data-tilt-speed="400">
-                        <div class="project-img-wrapper">
-                            <img src="assets/images/img5.png" alt="Social Network" class="img-fluid project-img">
-                        </div>
-                        <div class="p-4 flex-grow-1 d-flex flex-column">
-                            <h4 class="mb-2">Social Networking System</h4>
-                            <p class="text-muted small mb-3">DSA project implementing social media concepts and core data structures.</p>
-                            <div class="tech-tags mb-4">
-                                <span>C++</span><span>DSA</span>
-                            </div>
-                            <div class="mt-auto d-flex gap-2">
-                                <a href="#" class="btn btn-sm btn-gradient w-50">View Details</a>
-                                <a href="https://github.com/alisha-i/Social-Networking-System" target="_blank" class="btn btn-sm btn-glass w-50"><i class="fa-brands fa-github me-1"></i> GitHub</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project 6 -->
-                <div class="col-md-6 col-xl-4 project-item assembly">
-                    <div class="project-card glass-card h-100 d-flex flex-column" data-tilt data-tilt-max="5" data-tilt-speed="400">
-                        <div class="project-img-wrapper">
-                            <img src="assets/images/img6.png" alt="Brick Breaker" class="img-fluid project-img">
-                        </div>
-                        <div class="p-4 flex-grow-1 d-flex flex-column">
-                            <h4 class="mb-2">Brick Breaker Game</h4>
-                            <p class="text-muted small mb-3">Classic arcade game built natively in Assembly language.</p>
-                            <div class="tech-tags mb-4">
-                                <span>MASM 8086</span>
-                            </div>
-                            <div class="mt-auto d-flex gap-2">
-                                <a href="#" class="btn btn-sm btn-gradient w-50">View Details</a>
-                                <button class="btn btn-sm btn-glass w-50 text-muted" disabled><i class="fa-brands fa-github me-1"></i> No Repo</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+        <div class="filters reveal" id="filters" role="tablist" aria-label="Filter projects">
+          <span class="filters__pill" id="filterPill" aria-hidden="true"></span>
         </div>
+
+        <div class="featured" id="featuredList"><!-- rendered --></div>
+        <div class="project-grid" id="projectGrid"><!-- rendered --></div>
+
+        <p class="lab reveal">
+          <svg class="ico"><use href="#i-spark"/></svg>
+          <span><b>In the lab:</b> Idea Validator — an early-stage project, coming soon to
+          <a href="https://github.com/alisha-i/idea-validator" target="_blank" rel="noopener">GitHub</a>.</span>
+        </p>
+      </div>
     </section>
 
-    <!-- Education & Certifications Section -->
-    <section id="education" class="py-5 position-relative z-1">
-        <div class="container py-5">
-            <div class="row g-5">
-                <!-- Education Timeline -->
-                <div class="col-lg-6">
-                    <h2 class="section-title mb-5">Education</h2>
-                    <div class="timeline">
-                        <div class="timeline-item glass-card p-4">
-                            <div class="timeline-dot"></div>
-                            <h4 class="mb-1">FSc Pre engineering</h4>
-                            <p class="text-gradient mb-2 fw-medium">Completed</p>
-                            <p class="text-muted mb-0">Punjab Group of Colleges</p>
-                        </div>
-                        <div class="timeline-item glass-card p-4">
-                            <div class="timeline-dot"></div>
-                            <h4 class="mb-1">BS Software Engineering</h4>
-                            <p class="text-gradient mb-2 fw-medium">Current</p>
-                            <p class="text-muted mb-0">Focus areas: Software Development, Data Structures & Algorithms, Full Stack Development, Software Architecture, Requirements Engineering.</p>
-                        </div>
-                    </div>
-                </div>
+    <!-- ================= JOURNEY ================= -->
+    <section class="section journey" id="journey">
+      <div class="container">
+        <header class="section__head">
+          <p class="eyebrow reveal"><span>04</span> Education &amp; experience</p>
+          <h2 class="section__title reveal-mask"><span>The journey</span> <em>so far.</em></h2>
+        </header>
 
-                <!-- Certifications -->
-                <div class="col-lg-6">
-                    <h2 class="section-title mb-5">Certifications</h2>
-                    <div class="row g-4">
-                        <div class="col-12">
-                            <div class="glass-card p-4 cert-card d-flex align-items-center">
-                                <div class="cert-icon me-4">
-                                    <i class="fa-brands fa-github"></i>
-                                </div>
-                                <div>
-                                    <h5 class="mb-1">Foundations of Agentic AI</h5>
-                                    <p class="text-muted mb-0">GitHub</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-12">
-                            <div class="glass-card p-4 cert-card d-flex align-items-center">
-                                <div class="cert-icon me-4">
-                                    <i class="fa-solid fa-robot"></i>
-                                </div>
-                                <div>
-                                    <h5 class="mb-1">Introduction to Generative AI</h5>
-                                    <p class="text-muted mb-0">Google / Coursera</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-12">
-                            <div class="glass-card p-4 cert-card cert-placeholder d-flex align-items-center opacity-50">
-                                <div class="cert-icon me-4">
-                                    <i class="fa-solid fa-spinner fa-spin"></i>
-                                </div>
-                                <div>
-                                    <h5 class="mb-1">In Progress</h5>
-                                    <p class="text-muted mb-0">Continuous Learning</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+        <div class="journey__layout">
+          <ol class="timeline" id="timeline">
+            <li class="timeline__line" aria-hidden="true"><i id="timelineFill"></i></li>
+
+            <li class="timeline__item reveal">
+              <span class="timeline__node"><svg class="ico"><use href="#i-cap"/></svg></span>
+              <div class="timeline__card glass spot">
+                <p class="timeline__meta"><span class="badge badge--mint">Current</span></p>
+                <h3>BS Software Engineering</h3>
+                <p>Focus areas: Software Development, Data Structures &amp; Algorithms, Full Stack Development, Software Architecture and Requirements Engineering.</p>
+                <p class="bento__label">Relevant coursework</p>
+                <ul class="tags tags--small">
+                  <li>Software Quality Engineering</li><li>Software Construction &amp; Development</li>
+                  <li>Artificial Intelligence</li><li>Design &amp; Analysis of Algorithms</li>
+                  <li>Software Requirements Engineering</li><li>Database Systems</li>
+                  <li>Data Structures</li><li>Object-Oriented Programming</li>
+                  <li>Computer Organization &amp; Assembly Language</li>
+                </ul>
+              </div>
+            </li>
+
+            <li class="timeline__item reveal">
+              <span class="timeline__node"><svg class="ico"><use href="#i-brief"/></svg></span>
+              <div class="timeline__card glass spot">
+                <p class="timeline__meta"><span class="badge badge--rose">Internship</span></p>
+                <h3>Full Stack Development Intern · CodeAlpha</h3>
+                <p>Built three full-stack tasks end to end:</p>
+                <ul class="mini-list">
+                  <li><a href="#projects" data-wipe data-open="decore">DECORÉ</a> — e-commerce store (Express + SQLite)</li>
+                  <li><a href="#projects" data-wipe data-open="nova">NOVA Social</a> — social media app (React + Tailwind)</li>
+                  <li><a href="#projects" data-wipe data-open="projectvibe">ProjectVibe</a> — project management tool (MERN + JWT)</li>
+                </ul>
+              </div>
+            </li>
+
+            <li class="timeline__item reveal">
+              <span class="timeline__node"><svg class="ico"><use href="#i-cap"/></svg></span>
+              <div class="timeline__card glass spot">
+                <p class="timeline__meta"><span class="badge">Completed</span></p>
+                <h3>FSc Pre-Engineering</h3>
+                <p>Punjab Group of Colleges</p>
+              </div>
+            </li>
+          </ol>
+
+          <aside class="certs">
+            <p class="bento__label">Certifications</p>
+            <article class="cert glass spot tilt reveal">
+              <span class="cert__icon"><svg><use href="#i-github"/></svg></span>
+              <div><h3>Foundations of Agentic AI</h3><p>GitHub</p></div>
+            </article>
+            <article class="cert glass spot tilt reveal" data-delay="1">
+              <span class="cert__icon cert__icon--mint"><svg><use href="#i-award"/></svg></span>
+              <div><h3>Introduction to Generative AI</h3><p>Google · Coursera</p></div>
+            </article>
+            <article class="cert cert--soon glass reveal" data-delay="2">
+              <span class="cert__icon cert__icon--ghost"><svg><use href="#i-spark"/></svg></span>
+              <div><h3>Always learning</h3><p>Next certification in progress</p></div>
+            </article>
+          </aside>
         </div>
+      </div>
     </section>
 
+    <!-- ================= CONTACT ================= -->
+    <section class="section contact" id="contact">
+      <div class="container">
+        <div class="contact__card glass">
+          <div class="contact__glow" aria-hidden="true"></div>
+          <div class="contact__info">
+            <p class="eyebrow reveal"><span>05</span> Contact</p>
+            <h2 class="section__title reveal-mask"><span>Let’s build</span> <em>something beautiful.</em></h2>
+            <p class="reveal">I’m open to software engineering roles, collaborations and exciting projects. My inbox is always open.</p>
 
-
-    <!-- Contact Section -->
-    <section id="contact" class="py-5 position-relative z-1">
-        <div class="container py-5">
-            <h2 class="section-title text-center mb-5">Let's Connect</h2>
-            <div class="row justify-content-center">
-                <div class="col-lg-10">
-                    <div class="glass-card p-4 p-md-5">
-                        <div class="row g-5">
-                            <div class="col-md-5 contact-info">
-                                <h3>Get in touch</h3>
-                                <p class="text-muted mb-4">I'm currently open to new opportunities, collaborations, and exciting projects.</p>
-                                
-                                <div class="d-flex align-items-center mb-4">
-                                    <div class="contact-icon-box me-3">
-                                        <i class="fa-solid fa-envelope"></i>
-                                    </div>
-                                    <div>
-                                        <p class="text-muted small mb-0">Email</p>
-                                        <a href="mailto:efi.alisha@gmail.com" class="text-white text-decoration-none">efi.alisha@gmail.com</a>
-                                    </div>
-                                </div>
-                                
-                                <div class="d-flex align-items-center mb-4">
-                                    <div class="contact-icon-box me-3">
-                                        <i class="fa-solid fa-location-dot"></i>
-                                    </div>
-                                    <div>
-                                        <p class="text-muted small mb-0">Location</p>
-                                        <p class="text-white mb-0">Islamabad, Pakistan</p>
-                                    </div>
-                                </div>
-
-                                <div class="social-links mt-4">
-                                    <a href="https://github.com/alisha-i" target="_blank" class="me-2"><i class="fa-brands fa-github"></i></a>
-                                    <a href="https://www.linkedin.com/in/alisha-iqbal-" target="_blank" class="me-2"><i class="fa-brands fa-linkedin"></i></a>
-                                </div>
-                            </div>
-                            
-                            <div class="col-md-7">
-                                <form id="contactForm" class="contact-form">
-                                    <div class="form-floating mb-3">
-                                        <input type="text" class="form-control" id="name" placeholder="Name" required>
-                                        <label for="name">Your Name</label>
-                                    </div>
-                                    <div class="form-floating mb-3">
-                                        <input type="email" class="form-control" id="email" placeholder="name@example.com" required>
-                                        <label for="email">Email address</label>
-                                    </div>
-                                    <div class="form-floating mb-3">
-                                        <input type="text" class="form-control" id="subject" placeholder="Subject" required>
-                                        <label for="subject">Subject</label>
-                                    </div>
-                                    <div class="form-floating mb-4">
-                                        <textarea class="form-control" placeholder="Leave a message here" id="message" style="height: 150px" required></textarea>
-                                        <label for="message">Message</label>
-                                    </div>
-                                    <button type="submit" class="btn btn-gradient w-100">Send Message <i class="fa-solid fa-paper-plane ms-2"></i></button>
-                                    <div id="formStatus" class="mt-3 text-center d-none"></div>
-                                </form>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            <div class="contact__email reveal">
+              <a href="mailto:efi.alisha@gmail.com" class="contact__address">efi.alisha@gmail.com</a>
+              <button class="copy-btn" id="copyEmail" data-email="efi.alisha@gmail.com" aria-label="Copy email address">
+                <svg class="ico"><use href="#i-copy"/></svg><span>Copy</span>
+              </button>
             </div>
+
+            <ul class="contact__list reveal">
+              <li><svg class="ico"><use href="#i-pin"/></svg> Islamabad, Pakistan</li>
+              <li><a href="https://github.com/alisha-i" target="_blank" rel="noopener"><svg class="ico"><use href="#i-github"/></svg> github.com/alisha-i</a></li>
+              <li><a href="https://www.linkedin.com/in/alisha-iqbal-" target="_blank" rel="noopener"><svg class="ico"><use href="#i-linkedin"/></svg> linkedin.com/in/alisha-iqbal-</a></li>
+            </ul>
+          </div>
+
+          <form class="form reveal" id="contactForm" novalidate>
+            <div class="field">
+              <input type="text" id="name" name="name" placeholder=" " required autocomplete="name">
+              <label for="name">Your name</label>
+            </div>
+            <div class="field">
+              <input type="email" id="email" name="email" placeholder=" " required autocomplete="email">
+              <label for="email">Email address</label>
+            </div>
+            <div class="field">
+              <input type="text" id="subject" name="subject" placeholder=" " required>
+              <label for="subject">Subject</label>
+            </div>
+            <div class="field">
+              <textarea id="message" name="message" rows="5" placeholder=" " required></textarea>
+              <label for="message">Message</label>
+            </div>
+            <button type="submit" class="btn btn--primary btn--block magnetic">
+              <span>Send message</span><svg class="ico"><use href="#i-arrow"/></svg>
+            </button>
+            <p class="form__status" id="formStatus" role="status"></p>
+          </form>
         </div>
+      </div>
     </section>
+  </main>
 
-    <!-- Footer -->
-    <footer class="footer py-4 border-top border-secondary position-relative z-1" style="background-color: var(--bg-primary);">
-        <div class="container text-center">
-            <p class="mb-2 text-muted">&copy; 2026 Alisha Iqbal. All rights reserved.</p>
-            <div class="footer-links">
-                <a href="#hero" class="text-muted me-3 text-decoration-none">Home</a>
-                <a href="#projects" class="text-muted me-3 text-decoration-none">Projects</a>
-                <a href="#contact" class="text-muted text-decoration-none">Contact</a>
-            </div>
-        </div>
-        <a href="#hero" class="back-to-top" id="backToTop">
-            <i class="fa-solid fa-arrow-up"></i>
-        </a>
-    </footer>
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="footer__marquee" aria-hidden="true">
+      <div class="footer__track" data-ribbon><span>Alisha Iqbal</span><b>✦</b><span>Software Engineer</span><b>✦</b><span>Alisha Iqbal</span><b>✦</b><span>Software Engineer</span><b>✦</b></div>
+    </div>
+    <div class="container footer__inner">
+      <p>&copy; <span id="year">2026</span> Alisha Iqbal. Designed &amp; built with care.</p>
+      <div class="footer__links">
+        <a href="#hero" data-wipe>Home</a><a href="#projects" data-wipe>Projects</a><a href="#contact" data-wipe>Contact</a><a href="cv.html" target="_blank" rel="noopener">CV</a>
+      </div>
+    </div>
+    <a href="#hero" class="to-top" id="toTop" data-wipe aria-label="Back to top"><svg class="ico"><use href="#i-up"/></svg></a>
+  </footer>
 
-    <!-- Bootstrap Bundle with Popper -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    
-    <!-- tsParticles -->
-    <script src="https://cdn.jsdelivr.net/npm/tsparticles-engine@2.12.0/tsparticles.engine.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/tsparticles-basic@2.12.0/tsparticles.basic.min.js"></script>
-    
+  <!-- ================= PROJECT CASE PANEL ================= -->
+  <div class="case" id="case" role="dialog" aria-modal="true" aria-labelledby="caseTitle" aria-hidden="true">
+    <div class="case__wall case__wall--left"></div>
+    <div class="case__wall case__wall--right"></div>
+    <div class="case__panel" tabindex="-1">
+      <button class="case__close" id="caseClose" aria-label="Close project"><svg class="ico"><use href="#i-close"/></svg></button>
+      <div class="case__body" id="caseBody"><!-- rendered --></div>
+    </div>
+  </div>
 
-    <!-- Vanilla Tilt -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
-
-    <!-- Custom Script -->
-    <script src="js/script.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
 </body>
 </html>
