@@ -21,51 +21,75 @@
   --------------------------------------------------------------------- */
   const Glitter = (() => {
     const canvas = $('#glitter');
-    if (!canvas || reduceMotion) return { burst() {}, trail() {} };
+    if (!canvas || reduceMotion) return { burst() {}, seam() {}, trail() {} };
     const ctx = canvas.getContext('2d');
-    const COLORS = ['#ff8fc7', '#5ef2b8', '#ffd3e8', '#c6fbe5', '#fff4e6'];
-    let w = 0, h = 0, dpr = 1, ambient = [], bursts = [], running = true;
-
+    // blush, soft pink, champagne gold, pearl white, sage
+    const COLORS = ['#f6a5c9', '#fdd9e9', '#f1cfa6', '#fff7ef', '#f6a5c9', '#f1cfa6', '#a8e6cf'];
+    let w = 0, h = 0, dpr = 1, flakes = [], bursts = [], running = true;
     const rand = (a, b) => a + Math.random() * (b - a);
     const pick = (arr) => arr[(Math.random() * arr.length) | 0];
+
+    /* Pre-render glowing sprites once (cheap to draw every frame) */
+    const SPRITE = 64;
+    const sprites = {};
+    function makeSprite(color, kind) {
+      const c = document.createElement('canvas');
+      c.width = c.height = SPRITE;
+      const g = c.getContext('2d'), m = SPRITE / 2;
+      const glow = g.createRadialGradient(m, m, 0, m, m, m);
+      glow.addColorStop(0, color); glow.addColorStop(0.18, color + 'aa'); glow.addColorStop(0.45, color + '22'); glow.addColorStop(1, color + '00');
+      g.fillStyle = glow; g.beginPath(); g.arc(m, m, m, 0, Math.PI * 2); g.fill();
+      if (kind === 'glint') {
+        // long thin cross rays + short diagonal rays = a real glitter "twinkle"
+        g.fillStyle = '#ffffff';
+        const ray = (len, wid, rot) => {
+          g.save(); g.translate(m, m); g.rotate(rot);
+          g.beginPath(); g.moveTo(0, -len); g.quadraticCurveTo(wid, 0, 0, len); g.quadraticCurveTo(-wid, 0, 0, -len); g.fill();
+          g.restore();
+        };
+        ray(m * 0.98, 2.4, 0); ray(m * 0.98, 2.4, Math.PI / 2);
+        g.globalAlpha = 0.6; ray(m * 0.45, 1.6, Math.PI / 4); ray(m * 0.45, 1.6, -Math.PI / 4);
+        g.globalAlpha = 1;
+      }
+      g.fillStyle = '#ffffff';
+      g.beginPath(); g.arc(m, m, kind === 'glint' ? 2.6 : 3.2, 0, Math.PI * 2); g.fill();
+      return c;
+    }
+    new Set(COLORS).forEach((col) => { sprites[col + 'g'] = makeSprite(col, 'glint'); sprites[col + 'd'] = makeSprite(col, 'dot'); });
 
     function resize() {
       dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       w = window.innerWidth; h = window.innerHeight;
       canvas.width = w * dpr; canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const target = Math.round(clamp((w * h) / 24000, 24, 70));
-      while (ambient.length < target) ambient.push(makeAmbient(true));
-      ambient.length = target;
+      const target = Math.round(clamp((w * h) / 16000, 28, 95));
+      while (flakes.length < target) flakes.push(makeFlake(true));
+      flakes.length = target;
     }
 
-    function makeAmbient(anywhere) {
+    // Falling glitter: drifts down, sways like fairy dust, flickers as it turns
+    function makeFlake(anywhere) {
+      const glint = Math.random() < 0.38;
       return {
-        x: rand(0, w), y: anywhere ? rand(0, h) : h + 10,
-        r: rand(0.6, 2.2), vy: rand(-0.25, -0.06), vx: rand(-0.08, 0.08),
-        tw: rand(0, Math.PI * 2), ts: rand(0.01, 0.035),
-        c: pick(COLORS), star: Math.random() < 0.28
+        x: rand(0, w), y: anywhere ? rand(-h * 0.1, h) : rand(-60, -10),
+        size: glint ? rand(12, 26) : rand(3.5, 9),
+        vy: glint ? rand(0.25, 0.6) : rand(0.35, 1.0),
+        sway: rand(0.3, 1.3), swaySpeed: rand(0.004, 0.012), phase: rand(0, Math.PI * 2),
+        tw: rand(0, Math.PI * 2), ts: rand(0.02, 0.07), rot: rand(0, Math.PI), vr: rand(-0.01, 0.01),
+        c: pick(COLORS), glint
       };
     }
 
-    function drawStar(x, y, s, color, alpha) {
+    function draw(p, size, alpha) {
+      const img = sprites[p.c + (p.glint ? 'g' : 'd')];
       ctx.globalAlpha = alpha;
-      ctx.fillStyle = color;
-      ctx.beginPath();
-      ctx.moveTo(x, y - s);
-      ctx.quadraticCurveTo(x, y, x + s, y);
-      ctx.quadraticCurveTo(x, y, x, y + s);
-      ctx.quadraticCurveTo(x, y, x - s, y);
-      ctx.quadraticCurveTo(x, y, x, y - s);
-      ctx.fill();
-    }
-
-    function drawDot(x, y, r, color, alpha) {
-      ctx.globalAlpha = alpha;
-      ctx.fillStyle = color;
-      ctx.beginPath();
-      ctx.arc(x, y, r, 0, Math.PI * 2);
-      ctx.fill();
+      if (p.glint) {
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+        ctx.drawImage(img, -size / 2, -size / 2, size, size);
+        ctx.restore();
+      } else {
+        ctx.drawImage(img, p.x - size / 2, p.y - size / 2, size, size);
+      }
     }
 
     function frame() {
@@ -73,59 +97,61 @@
       ctx.clearRect(0, 0, w, h);
       ctx.globalCompositeOperation = 'lighter';
 
-      for (const p of ambient) {
-        p.x += p.vx; p.y += p.vy; p.tw += p.ts;
-        if (p.y < -10) Object.assign(p, makeAmbient(false));
-        const a = 0.25 + Math.sin(p.tw) * 0.25 + 0.2;
-        if (p.star) drawStar(p.x, p.y, p.r * 2.6, p.c, a);
-        else drawDot(p.x, p.y, p.r, p.c, a * 0.8);
+      for (const p of flakes) {
+        p.phase += p.swaySpeed; p.tw += p.ts; p.rot += p.vr;
+        p.y += p.vy; p.x += Math.sin(p.phase) * p.sway * 0.35;
+        if (p.y > h + 30) Object.assign(p, makeFlake(false));
+        // sharp flicker like light catching a flake of glitter
+        const flick = Math.pow((Math.sin(p.tw) + 1) / 2, 3);
+        const a = p.glint ? 0.15 + flick * 0.85 : 0.25 + flick * 0.55;
+        const s = p.glint ? p.size * (0.55 + flick * 0.55) : p.size;
+        draw(p, s, a);
       }
 
       for (let i = bursts.length - 1; i >= 0; i--) {
         const p = bursts[i];
-        p.x += p.vx; p.y += p.vy; p.vy += p.g; p.vx *= 0.985; p.life -= p.decay; p.rot += 0.1;
+        p.x += p.vx; p.y += p.vy; p.vy += p.g; p.vx *= 0.985; p.life -= p.decay; p.rot += 0.08;
         if (p.life <= 0) { bursts.splice(i, 1); continue; }
-        const s = p.size * (0.4 + p.life * 0.6);
-        if (p.star) drawStar(p.x, p.y, s, p.c, p.life);
-        else drawDot(p.x, p.y, s * 0.45, p.c, p.life);
+        draw(p, p.size * (0.5 + p.life * 0.6), Math.min(1, p.life * 1.3));
       }
       ctx.globalAlpha = 1;
       ctx.globalCompositeOperation = 'source-over';
       requestAnimationFrame(frame);
     }
 
+    const piece = (x, y, vx, vy, g, size, decay) => ({
+      x, y, vx, vy, g, size, life: 1, decay, c: pick(COLORS), glint: Math.random() < 0.45, rot: rand(0, Math.PI)
+    });
+
     function burst(x, y, count = 40, spread = 1) {
       for (let i = 0; i < count; i++) {
-        const ang = rand(0, Math.PI * 2), spd = rand(1, 6.5) * spread;
-        bursts.push({
-          x, y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 1.2, g: 0.06,
-          size: rand(2.5, 6.5), life: 1, decay: rand(0.012, 0.025),
-          c: pick(COLORS), star: Math.random() < 0.6, rot: 0
-        });
+        const ang = rand(0, Math.PI * 2), spd = rand(1, 6) * spread;
+        const glint = Math.random() < 0.45;
+        const p = piece(x, y, Math.cos(ang) * spd, Math.sin(ang) * spd - 1.2, 0.07, 0, rand(0.012, 0.024));
+        p.glint = glint; p.size = glint ? rand(12, 24) : rand(4, 9);
+        bursts.push(p);
       }
-      if (bursts.length > 600) bursts.splice(0, bursts.length - 600);
+      if (bursts.length > 700) bursts.splice(0, bursts.length - 700);
     }
 
-    // A vertical seam of glitter (used when walls open/close)
+    // A vertical curtain of glitter (used when the walls open/close)
     function seam(x = w / 2, count = 70) {
       for (let i = 0; i < count; i++) {
-        const y = rand(0, h);
-        bursts.push({
-          x: x + rand(-6, 6), y, vx: rand(-3.5, 3.5), vy: rand(-1.5, 0.5), g: 0.03,
-          size: rand(2, 6), life: 1, decay: rand(0.012, 0.022), c: pick(COLORS), star: Math.random() < 0.6, rot: 0
-        });
+        const glint = Math.random() < 0.45;
+        const p = piece(x + rand(-8, 8), rand(0, h), rand(-3.5, 3.5), rand(-1, 1), 0.05, 0, rand(0.012, 0.022));
+        p.glint = glint; p.size = glint ? rand(12, 24) : rand(4, 9);
+        bursts.push(p);
       }
     }
 
     let lastTrail = 0;
     function trail(x, y) {
       const now = performance.now();
-      if (now - lastTrail < 28) return;
+      if (now - lastTrail < 34) return;
       lastTrail = now;
-      bursts.push({
-        x: x + rand(-4, 4), y: y + rand(-4, 4), vx: rand(-0.5, 0.5), vy: rand(0.2, 0.9), g: 0.015,
-        size: rand(2, 4.2), life: 0.9, decay: 0.03, c: pick(COLORS), star: Math.random() < 0.7, rot: 0
-      });
+      const p = piece(x + rand(-5, 5), y + rand(-5, 5), rand(-0.4, 0.4), rand(0.4, 1.1), 0.02, 0, 0.028);
+      p.size = p.glint ? rand(9, 16) : rand(3, 6);
+      bursts.push(p);
     }
 
     window.addEventListener('resize', resize, { passive: true });
