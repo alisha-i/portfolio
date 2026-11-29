@@ -143,9 +143,8 @@
         </div>
 
         <div class="hero__visual reveal" data-delay="2">
-          <div class="orbit orbit--1" aria-hidden="true"><i></i></div>
-          <div class="orbit orbit--2" aria-hidden="true"><i></i></div>
-          <div class="arch">
+          <div class="halo" aria-hidden="true"><i class="halo__rays"></i><i class="halo__glow"></i></div>
+          <div class="arch" id="arch">
             <div class="arch__glow" aria-hidden="true"></div>
             <img src="assets/images/profile.webp" alt="Illustrated portrait of Alisha Iqbal" class="arch__img" width="379" height="336">
             <span class="arch__shine" aria-hidden="true"></span>
@@ -410,8 +409,18 @@
 
   <!-- ================= FOOTER ================= -->
   <footer class="footer">
-    <div class="footer__marquee" aria-hidden="true">
-      <div class="footer__track" data-ribbon><span>Alisha Iqbal</span><b>✦</b><span>Software Engineer</span><b>✦</b><span>Alisha Iqbal</span><b>✦</b><span>Software Engineer</span><b>✦</b></div>
+    <div class="container footer__sign">
+      <span class="footer__spark" aria-hidden="true">
+        <i></i><svg class="ico"><use href="#i-spark"/></svg><i></i>
+      </span>
+      <p class="footer__name">Alisha Iqbal</p>
+      <p class="footer__role">Software Engineer · Full Stack Developer</p>
+      <p class="footer__quote">“The best version of me is still under development.”</p>
+      <div class="footer__social">
+        <a href="https://github.com/alisha-i" target="_blank" rel="noopener" aria-label="GitHub"><svg><use href="#i-github"/></svg></a>
+        <a href="https://www.linkedin.com/in/alisha-iqbal-" target="_blank" rel="noopener" aria-label="LinkedIn"><svg><use href="#i-linkedin"/></svg></a>
+        <a href="mailto:efi.alisha@gmail.com" aria-label="Email"><svg><use href="#i-mail"/></svg></a>
+      </div>
     </div>
     <div class="container footer__inner">
       <p>&copy; <span id="year">2026</span> Alisha Iqbal. Designed &amp; built with care.</p>

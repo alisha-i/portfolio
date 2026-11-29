@@ -21,7 +21,7 @@
   --------------------------------------------------------------------- */
   const Glitter = (() => {
     const canvas = $('#glitter');
-    if (!canvas || reduceMotion) return { burst() {}, seam() {}, trail() {} };
+    if (!canvas || reduceMotion) return { burst() {}, seam() {}, trail() {}, emit() {} };
     const ctx = canvas.getContext('2d');
     // blush, soft pink, champagne gold, pearl white, sage
     const COLORS = ['#f6a5c9', '#fdd9e9', '#f1cfa6', '#fff7ef', '#f6a5c9', '#f1cfa6', '#a8e6cf'];
@@ -161,7 +161,18 @@
     });
     resize();
     requestAnimationFrame(frame);
-    return { burst, seam, trail };
+    // Golden sparks drifting out of an element's edge (used around the portrait)
+    const GOLD = ['#f1cfa6', '#fff7ef', '#f1cfa6', '#fdd9e9'];
+    function emit(rect) {
+      const cx = rect.left + rect.width / 2, cy = rect.top + rect.height / 2;
+      const ang = rand(0, Math.PI * 2);
+      const x = cx + Math.cos(ang) * rect.width * 0.5, y = cy + Math.sin(ang) * rect.height * 0.5;
+      const spd = rand(0.4, 1.4);
+      const p = piece(x, y, Math.cos(ang) * spd, Math.sin(ang) * spd - rand(0.3, 0.9), -0.004, 0, rand(0.008, 0.016));
+      p.c = pick(GOLD); p.glint = Math.random() < 0.55; p.size = p.glint ? rand(12, 24) : rand(4, 8);
+      bursts.push(p);
+    }
+    return { burst, seam, trail, emit };
   })();
 
   /* ---------------------------------------------------------------------
@@ -706,6 +717,20 @@
     $$('input, textarea', form).forEach((f) => f.addEventListener('input', () => f.closest('.field').classList.remove('is-invalid')));
   }
 
+  /* Golden sparks around the portrait while the hero is on screen */
+  function portraitSparks() {
+    const arch = $('#arch');
+    if (!arch || reduceMotion) return;
+    let visible = true;
+    new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(arch);
+    setInterval(() => {
+      if (!visible || document.hidden || document.body.classList.contains('is-loading')) return;
+      const r = arch.getBoundingClientRect();
+      Glitter.emit(r);
+      if (Math.random() < 0.5) Glitter.emit(r);
+    }, 110);
+  }
+
   /* ---------------------------------------------------------------------
      INIT
   --------------------------------------------------------------------- */
@@ -721,6 +746,7 @@
   rotator();
   cursor();
   contact();
+  portraitSparks();
   $('#year').textContent = new Date().getFullYear();
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll, { passive: true });
