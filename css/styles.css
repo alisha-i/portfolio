@@ -67,7 +67,7 @@ ul, ol { list-style: none; }
 ::selection { background: var(--rose); color: #1a0b12; }
 :focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; border-radius: 8px; }
 
-.container { width: min(100% - 2.5rem, var(--container)); margin-inline: auto; }
+.container { width: min(100% - clamp(2.5rem, 10vw, 9rem), var(--container)); margin-inline: auto; }
 .ico { width: 1.05em; height: 1.05em; flex: none; }
 .glass {
   background: linear-gradient(160deg, rgba(255,255,255,.07), rgba(255,255,255,.025));
@@ -257,7 +257,7 @@ main { position: relative; z-index: 3; }
 .hero__grid-lines { position: absolute; inset: 0; pointer-events: none; opacity: .5;
   background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
   background-size: 72px 72px; -webkit-mask: radial-gradient(ellipse 70% 60% at 50% 45%, #000 20%, transparent 75%); mask: radial-gradient(ellipse 70% 60% at 50% 45%, #000 20%, transparent 75%); }
-.hero__inner { position: relative; display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: clamp(2rem, 5vw, 5rem); }
+.hero__inner { position: relative; display: grid; grid-template-columns: 1fr minmax(0, 440px); align-items: center; gap: clamp(2rem, 4vw, 4rem); max-width: 1120px; }
 .hero__status { display: inline-flex; align-items: center; gap: .6rem; padding: .45rem 1rem .45rem .8rem; border-radius: 999px; border: 1px solid rgba(168,230,207,.35); background: rgba(168,230,207,.07); font-size: .82rem; font-weight: 600; color: var(--mint-soft); margin-bottom: 1rem; }
 .hero__hello { font-family: var(--font-mono); color: var(--rose); letter-spacing: .25em; text-transform: uppercase; font-size: .85rem; margin-bottom: .4rem; }
 .hero__name { font-family: var(--font-display); font-weight: 400; font-size: clamp(3.2rem, min(9vw, 13.5vh), 7.6rem); line-height: .92; letter-spacing: -.035em; margin-bottom: 1.1rem; }
@@ -427,11 +427,11 @@ main { position: relative; z-index: 3; }
 /* ---------- Case panel (project details) ---------- */
 .case { position: fixed; inset: 0; z-index: 120; pointer-events: none; }
 .case__wall { position: absolute; top: 0; bottom: 0; width: 50.5%; transition: transform .7s var(--ease-in-out); }
-.case__wall--left { left: 0; background: linear-gradient(135deg, rgba(61,23,53,.97), rgba(18,11,22,.97)); transform: translateX(-101%); border-right: 1px solid rgba(246,165,201,.35); }
-.case__wall--right { right: 0; background: linear-gradient(225deg, rgba(29,46,42,.97), rgba(18,11,22,.97)); transform: translateX(101%); border-left: 1px solid rgba(168,230,207,.35); }
+.case__wall--left { left: 0; background: linear-gradient(135deg, rgba(61,23,53,.97), rgba(18,11,22,.97)); transform: translateX(-101%); }
+.case__wall--right { right: 0; background: linear-gradient(225deg, rgba(29,46,42,.97), rgba(18,11,22,.97)); transform: translateX(101%); }
 .case.is-open { pointer-events: auto; }
 .case.is-open .case__wall { transform: translateX(0); }
-.case__panel { position: absolute; inset: 0; overflow-y: auto; opacity: 0; transform: scale(.97); transition: opacity .45s var(--ease), transform .6s var(--ease); outline: none; overscroll-behavior: contain; }
+.case__panel { position: absolute; inset: 0; overflow-y: auto; opacity: 0; background: radial-gradient(900px 600px at 10% 0%, rgba(214,92,160,.16), transparent 60%), radial-gradient(800px 600px at 100% 100%, rgba(241,207,166,.10), transparent 60%), radial-gradient(700px 500px at 90% 10%, rgba(150,90,190,.14), transparent 60%), #140c18; transform: scale(.97); transition: opacity .45s var(--ease), transform .6s var(--ease); outline: none; overscroll-behavior: contain; }
 .case.is-open .case__panel { opacity: 1; transform: none; transition-delay: .45s; }
 .case__close { position: fixed; top: 22px; right: 22px; z-index: 3; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line-2); background: rgba(18,11,22,.7); backdrop-filter: blur(10px); transition: transform .4s var(--ease), border-color .3s; }
 .case__close .ico { width: 22px; height: 22px; }
